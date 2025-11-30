@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto: Labirix - Paula</title>
+    <link rel="icon" href="img/iso.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-shape"></div>
+        <p>Cargando el universo de Paula...</p>
+    </div>
+
+    <header>
+        <div class="container">
+            <div id="logo">
+                <a href="index.html">PAULA</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html#hero">Inicio</a></li>
+                    <li><a href="index.html#about">Sobre Mí</a></li>
+                    <li><a href="index.html#process">Proceso</a></li>
+                    <li><a href="index.html#portfolio">Portfolio</a></li>
+                    <li><a href="index.html#skills">Habilidades</a></li>
+                    <li><a href="index.html#testimonials">Testimonios</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+        </div>
+        <div class="scroll-indicator-container">
+            <div id="scrollIndicator"></div>
+        </div>
+    </header>
+
+    <!-- Project Hero Section -->
+    <section id="project-hero" class="section-padding" style="padding-top: 150px; background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 70%, var(--accent-purple) 100%); color: var(--light-text); text-align: center;">
+        <div class="container">
+            <h1 style="font-family: var(--font-secondary); font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 0.8rem; animation: fadeInDown 1s ease-out;">Labirix</h1>
+            <p class="subtitle" style="font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 300; margin-bottom: 2rem; color: var(--light-purple); animation: fadeInUp 1s ease-out 0.3s;">Diseño de videojuego</p>
+            <a href="index.html#portfolio" class="cta-button" style="animation: zoomIn 1s ease-out 0.6s;">Volver al Portfolio</a>
+        </div>
+    </section>
+
+    <main>
+        <!-- Project Description Section (Main H2 style) -->
+        <section id="project-description" class="container section-padding">
+            <h2>Descripción del proyecto</h2>
+            <div class="project-text-image-layout">
+                <div class="content-block text-flow-normal">
+                    <div class="text-wrapper">
+                        <h3>Premisa del juego</h3>
+                        <p>En Labirix, los jugadores asumen el papel de Arlin, un joven aprendiz de mago convocado por el consejo de magos para explorar un laberinto misterioso que amenaza con sumir su reino en la oscuridad. El laberinto es una estructura mágica que se modifica constantemente, y los jugadores tienen la capacidad de rediseñar secciones para abrir nuevas rutas, resolver acertijos y enfrentar a criaturas hostiles. La premisa gira en torno a la exploración, el diseño estratégico, la resolución de acertijos y el combate mágico.</p>
+                        
+                        <h3>Pilares del juego</h3>
+                        <p><strong>Exploración y creatividad:</strong> Los jugadores pueden explorar el laberinto y utilizar su creatividad para rediseñar secciones de este, lo que les permite abrir nuevas rutas y descubrir secretos ocultos.</p>
+                        <p><strong>Historia profunda:</strong> La narrativa de Labirix ofrece una historia rica y misteriosa que se desarrolla a medida que los jugadores avanzan en el juego y los diálogos entre Arlin y El Guardián del Laberinto mantienen a los jugadores comprometidos.</p>
+                        <p><strong>Mecánicas de combate mágico:</strong> El juego combina elementos de combate mágico con estrategia, lo que proporciona un equilibrio entre los desafíos de la modificación del laberinto y los enfrentamientos.</p>
+                        <p><strong>Inmersión en realidad virtual:</strong> La VR añade una capa adicional de inmersión, permitiendo a los jugadores sentirse parte del mundo mágico y tomar decisiones que afectan el entorno.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Content Section (All secondary H2 styles will be here) -->
+        <section id="project-labirix-content" class="container section-padding" style="padding-top: 0; background-color: var(--bg-light);">
+            <div class="project-text-image-layout">
+                
+                <h2>Sistemas, interfaz y personajes</h2>
+
+                <h3>Mecánicas de juego</h3>
+                <p>El objetivo principal es explorar el laberinto, encontrar tres artefactos mágicos clave y detener la corrupción. Para ello, los jugadores utilizan su varita mágica para rediseñar el entorno, resolver acertijos y lanzar hechizos en combate en tiempo real.</p>
+
+                <hr class="section-divider">
+
+                <h3>Interfaz de usuario (HUD)</h3>
+                <p>El HUD en Labirix se presenta de manera sutil para no romper la inmersión, mostrando la barra de salud y magia, un minimapa del laberinto, el inventario y los objetivos de la misión de forma integrada en la experiencia de VR.</p>
+                <div class="content-block full-width-image-container">
+                    <img src="labirix/ref1.avif" alt="Referencia de la barra de vida y magia" class="standalone-image">
+                    <p class="caption">Referencia 1: Barra de vida y magia (Freepik).</p>
+                </div>
+                
+                <hr class="section-divider">
+
+                <h3>Personajes principales</h3>
+                <div class="content-block">
+                    <div class="text-wrapper">
+                        <h4>Arlin, el aprendiz de mago (Protagonista)</h4>
+                        <p><strong>Personalidad:</strong> Curioso, valiente y apasionado por la magia.</p>
+                        <p><strong>Rol en el juego:</strong> El jugador asume el control de Arlin, utilizando sus habilidades mágicas para explorar, modificar el laberinto y enfrentar desafíos.</p>
+                        <p><strong>Apariencia:</strong> Lleva una túnica larga y oscura con detalles azules. Sus ojos son de un tono azul profundo y brillante. Tiene una melena corta y oscura que cae en ondas suaves y siempre lleva consigo una varita de madera con símbolos mágicos grabados.</p>
+                    </div>
+                    <div class="image-container">
+                        <img src="labirix/per1.avif" alt="Referencia de personaje: Arlin">
+                        <p class="caption">Referencia de personaje 1: Arlin.</p>
+                    </div>
+                </div>
+                <div class="content-block" style="flex-wrap: wrap; justify-content: center; gap: 20px;">
+                    <div class="image-container" style="max-width: 45%;">
+                        <img src="labirix/per2.avif" alt="Referencia de personaje 2: Naib Subedar">
+                        <p class="caption">Referencia de personaje 2: Naib Subedar (Identity V).</p>
+                    </div>
+                    <div class="image-container" style="max-width: 45%;">
+                        <img src="labirix/per3.avif" alt="Referencia de personaje 3: Axia Krone">
+                        <p class="caption">Referencia de personaje 3: Axia Krone (Virtual youtuber).</p>
+                    </div>
+                </div>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal1.avif" alt="Paleta de colores para Arlin" class="standalone-image">
+                    <p class="caption">Paleta de colores 1: Arlin.</p>
+                </div>
+
+                <div class="content-block">
+                    <div class="image-container">
+                        <img src="labirix/per4.avif" alt="Referencia del Guardián del Laberinto">
+                         <p class="caption">Referencia de personaje 4: El Guardián.</p>
+                    </div>
+                    <div class="text-wrapper">
+                        <h4>El guardián del laberinto (Antagonista)</h4>
+                        <p><strong>Personalidad:</strong> Misterioso y decidido a proteger el laberinto a toda costa.</p>
+                        <p><strong>Rol en el juego:</strong> Es el oponente más fuerte que desafía a Arlin en batallas mágicas y proporciona pistas importantes sobre la historia del laberinto.</p>
+                        <p><strong>Apariencia:</strong> Su cuerpo está cubierto de una piel escamosa que varía en tonos de gris y negro. Sus ojos son brillantes y amarillos. Es significativamente más grande que cualquier otro personaje y tiene cuernos curvados y espinas afiladas a lo largo de su espalda.</p>
+                    </div>
+                </div>
+                <div class="content-block" style="flex-wrap: wrap; justify-content: center; gap: 20px;">
+                    <div class="image-container" style="max-width: 45%;">
+                        <img src="labirix/per5.avif" alt="Referencia de personaje 5: Gothmog">
+                        <p class="caption">Referencia de personaje 5: Gothmog (El Silmarillion).</p>
+                    </div>
+                    <div class="image-container" style="max-width: 45%;">
+                        <img src="labirix/per6.avif" alt="Referencia de personaje 6: Smaug">
+                        <p class="caption">Referencia de personaje 6: Smaug (El hobbit).</p>
+                    </div>
+                </div>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal2.avif" alt="Paleta de colores para el Guardián" class="standalone-image">
+                    <p class="caption">Paleta de colores 2: El guardián del laberinto.</p>
+                </div>
+
+                <hr class="section-divider">
+
+                <h2>Diseño de niveles y estética</h2>
+                <p>La narrativa progresa a través de distintas zonas del laberinto, cada una con su propia estética, desafíos y enemigos, culminando en un enfrentamiento épico en el corazón del mismo.</p>
+
+                <h3>Nivel 1: Bosque encantado</h3>
+                <p>Árboles gigantes se alzan hacia el cielo, mientras enredaderas retorcidas cuelgan de sus ramas. El suelo está cubierto de musgo y hojas, y la luz del sol penetra tímidamente, creando un ambiente misterioso donde habitan duendes y arañas gigantes.</p>
+                <div class="content-block full-width-image-container">
+                    <img src="labirix/ref2.avif" alt="Referencia del Bosque Encantado" class="standalone-image">
+                    <p class="caption">Referencia 2: Bosque encantado (The Witcher 3: Wild Hunt).</p>
+                </div>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal3.avif" alt="Paleta de colores del Bosque Encantado" class="standalone-image">
+                    <p class="caption">Paleta de colores 3: Bosque Encantado.</p>
+                </div>
+
+                <hr class="section-divider">
+
+                <h3>Nivel 2: Catacumbas subterráneas</h3>
+                <p>Pasajes oscuros y estrechos con paredes de piedra fría y tumbas antiguas. La iluminación proviene de antorchas parpadeantes. Aquí, los jugadores deben lidiar con trampas mortales y esqueletos animados.</p>
+                <div class="content-block full-width-image-container">
+                    <img src="labirix/ref3.avif" alt="Referencia de las Catacumbas" class="standalone-image">
+                    <p class="caption">Referencia 3: Catacumbas subterráneas (Shadow of the Tomb Raider).</p>
+                </div>
+                 <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal4.avif" alt="Paleta de colores de las Catacumbas" class="standalone-image">
+                    <p class="caption">Paleta de colores 4: Catacumbas subterráneas.</p>
+                </div>
+
+                <hr class="section-divider">
+
+                <h3>Nivel 3: Pasillos iluminados</h3>
+                <p>Columnas imponentes y detalles decorativos adornan los pasajes. Las antorchas arden con una luz cálida, revelando la majestuosidad del lugar y los acertijos basados en luces y sombras.</p>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/ref4.avif" alt="Referencia de los Pasillos Iluminados" class="standalone-image">
+                    <p class="caption">Referencia 4: Pasillos iluminados por antorchas.</p>
+                </div>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal5.avif" alt="Paleta de colores de los Pasillos" class="standalone-image">
+                    <p class="caption">Paleta de colores 5: Pasillos iluminados por antorchas.</p>
+                </div>
+
+                 <hr class="section-divider">
+
+                <h3>Nivel 4: Salas de cristal</h3>
+                <p>Salas llenas de cristales translúcidos que reflejan y refractan la luz en una danza de colores. El suelo de cristal y los pilares crean un ambiente deslumbrante donde se debe manipular la luz para avanzar.</p>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/ref5.avif" alt="Referencia de las Salas de Cristal" class="standalone-image">
+                    <p class="caption">Referencia 5: Sala de cristal.</p>
+                </div>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal6.avif" alt="Paleta de colores de las Salas de Cristal" class="standalone-image">
+                    <p class="caption">Paleta de colores 6: Sala de cristal.</p>
+                </div>
+
+                <hr class="section-divider">
+
+                <h3>Nivel 5: El corazón del laberinto</h3>
+                <p>El centro del laberinto. Un ambiente majestuoso y lleno de historia, con paredes talladas con inscripciones mágicas y un escenario impresionante que revela el secreto detrás del laberinto.</p>
+                <!-- CORRECCIÓN FINAL: Marco ajustado para esta imagen horizontal -->
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/ref6.avif" alt="Referencia del Corazón del Laberinto" class="standalone-image">
+                    <p class="caption">Referencia 6: El corazón del laberinto.</p>
+                </div>
+                <div class="content-block full-width-image-container" style="max-width: 450px;">
+                    <img src="labirix/pal7.avif" alt="Paleta de colores del Corazón del Laberinto" class="standalone-image">
+                    <p class="caption">Paleta de colores 7: El corazón del laberinto.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© <span id="currentYear"></span> Paula. Diseñadora Digital y Multimedia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="#" id="scrollToTopBtn" title="Volver Arriba" aria-label="Volver arriba">↑</a>
+
+    <script src="script.js"></script>
+</body>
+</html>

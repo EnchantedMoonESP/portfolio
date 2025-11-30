@@ -1,0 +1,1817 @@
+:root {
+    --primary-purple: #6A0DAD; /* Violeta profundo */
+    --secondary-purple: #912BBC; /* Magenta/Púrpura más brillante */
+    --light-purple: #E0B0FF; /* Púrpura claro para acentos o fondos sutiles */
+    --accent-purple: #BE7FEA; /* Otro tono de púrpura para variedad */
+    --extra-light-purple: #f3e8ff; /* Un púrpura muy muy claro para fondos */
+    --dark-text: #333333;
+    --medium-text: #555555;
+    --light-text: #ffffff;
+    --bg-light: #fdfaff; /* Un fondo muy claro con tinte púrpura aun más sutil */
+    --bg-medium: #f8f0ff; /* Antes var(--bg-light) */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Playfair Display', serif;
+    --shadow-color: rgba(106, 13, 173, 0.15); /* Sombra basada en el color primario */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--dark-text);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+body.loaded #preloader { /* Para la transición del preloader */
+    opacity: 0;
+    visibility: hidden;
+}
+
+body.modal-open { /* Para evitar scroll del body cuando el modal está abierto */
+    overflow: hidden;
+}
+
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-purple);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--light-text);
+    transition: opacity 0.7s ease-out, visibility 0.7s ease-out 0.3s; /* Retraso en visibility */
+}
+
+.loader-shape {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--light-purple);
+    border-top-color: var(--light-text);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+#preloader p {
+    font-size: 1.1rem;
+    font-family: var(--font-primary);
+    animation: pulseText 1.5s infinite ease-in-out;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes pulseText {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+
+/* Header */
+header {
+    background: linear-gradient(90deg, var(--primary-purple), var(--secondary-purple));
+    color: var(--light-text);
+    padding-top: 1rem; /* Ajustado para el scroll indicator */
+    padding-bottom: calc(1rem + 4px); /* 4px es la altura del indicador */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding-bottom: 5px;
+    position: relative; /* Para el efecto hover con pseudo-elemento */
+}
+nav ul li a::after { /* Línea animada para el hover */
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--light-purple);
+    transition: width 0.3s ease-out;
+}
+nav ul li a:hover {
+    color: var(--light-purple);
+    transform: translateY(-2px);
+}
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--light-text);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Scroll Indicator */
+.scroll-indicator-container {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255,255,255,0.2);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+#scrollIndicator {
+    height: 100%;
+    background-color: var(--light-purple);
+    width: 0%;
+    transition: width 0.05s linear;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+
+/* Hero Section */
+#hero {
+    min-height: 100vh; /* Usar min-height para flexibilidad */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--light-text);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 70%, var(--accent-purple) 100%);
+    padding: 100px 20px 0; /* Padding superior para el header fixed */
+}
+
+.hero-content h1 {
+    font-family: var(--font-secondary);
+    font-size: clamp(2.5rem, 6vw, 4.5rem); /* Responsive font size */
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    animation: fadeInDown 1s ease-out;
+}
+
+.hero-content .subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: var(--light-purple);
+    min-height: 2em; /* Espacio para el texto que se escribe */
+    /* La animación fadeInUp se aplica en JS para sincronizar con el typeWriter */
+}
+#typewriter-text::after { /* Cursor para máquina de escribir */
+    content: '|';
+    animation: blink 0.7s infinite;
+    color: var(--light-purple);
+    font-weight: normal;
+    margin-left: 2px;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+
+.hero-content p:not(.subtitle) {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+    opacity: 0; /* Inicialmente oculto */
+    /* Eliminamos: animation: fadeInUp 1s ease-out 1s; */
+    /* Eliminamos: animation-fill-mode: backwards; */
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--secondary-purple); /* CAMBIO: Fondo morado secundario */
+    color: var(--light-text);                 /* CAMBIO: Texto blanco */
+    padding: 14px 35px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid var(--primary-purple); /* CAMBIO: Borde del mismo color que el fondo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.cta-button:hover {
+    background-color: var(--primary-purple);   /* CAMBIO: Fondo morado primario (más oscuro) en hover */
+    color: var(--light-text);                   /* Se mantiene texto blanco */
+    border: 2px solid var(--primary-purple);  /* CAMBIO: Borde del mismo color que el fondo hover */
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.hero-content .cta-button {
+    animation: zoomIn 1s ease-out 1.5s;
+    animation-fill-mode: backwards;
+}
+
+.hero-shape {
+    position: absolute;
+    bottom: -1px; /* Para asegurar que cubra la línea de unión */
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background-color: var(--bg-light);
+    clip-path: ellipse(80% 100% at 50% 100%);
+}
+
+/* Basic CSS Particles for Hero Background */
+.particles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+.particles-bg::before, .particles-bg::after {
+    content: ""; position: absolute; width: 100%; height: 100%;
+    top: 0; left: 0; pointer-events: none;
+}
+.particles-bg::before { /* Pequeñas */
+    background-image:
+        radial-gradient(circle at 15% 20%, var(--light-purple) 1px, transparent 1.5px),
+        radial-gradient(circle at 35% 75%, var(--light-purple) 0.5px, transparent 1px),
+        radial-gradient(circle at 85% 25%, var(--accent-purple) 1px, transparent 1.5px),
+        radial-gradient(circle at 55% 55%, var(--light-purple) 0.5px, transparent 1px),
+        radial-gradient(circle at 95% 85%, var(--accent-purple) 0.5px, transparent 1px);
+    background-repeat: space; /* 'space' distribuye mejor que 'no-repeat' para este uso */
+    background-size: 200px 200px; /* Tamaño del patrón que se repite */
+    animation: moveParticlesSlow 35s linear infinite alternate;
+    opacity: 0.4;
+}
+.particles-bg::after { /* Medianas */
+    background-image:
+        radial-gradient(circle at 20% 50%, var(--light-text) 1.5px, transparent 2px),
+        radial-gradient(circle at 70% 70%, var(--light-text) 1px, transparent 1.5px),
+        radial-gradient(circle at 40% 10%, var(--light-purple) 2px, transparent 2.5px);
+    background-repeat: space;
+    background-size: 300px 300px;
+    animation: moveParticlesFast 25s linear infinite alternate;
+    opacity: 0.25;
+}
+@keyframes moveParticlesSlow {
+    to { transform: translate(20px, -30px); }
+}
+@keyframes moveParticlesFast {
+    to { transform: translate(-25px, 35px) rotate(5deg); }
+}
+.hero-content { position: relative; z-index: 1; }
+
+
+/* Secciones generales */
+.section-padding {
+    padding: 100px 0; /* Aumentado ligeramente */
+}
+
+
+
+main section:nth-child(even) { /* Alternar colores de fondo sutilmente */
+    background-color: var(--bg-medium);
+}
+main section:nth-child(even) .hero-shape { /* Si la seccion siguiente tiene fondo claro, la forma debe ser del mismo color */
+     background-color: var(--bg-light);
+}
+/* La sección Portfolio ya tiene un fondo específico, así que no la afectamos con nth-child */
+#portfolio {
+    background-color: var(--extra-light-purple) !important; /* Override nth-child */
+}
+#process { /* La sección de proceso también puede tener su propio fondo si se desea */
+    background-color: #fff; /* Un fondo blanco limpio */
+}
+
+
+section h2 {
+    text-align: center;
+    font-family: var(--font-secondary);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin-bottom: 60px;
+    color: var(--primary-purple);
+    position: relative;
+}
+section h2::after {
+    content: ''; display: block; width: 70px; height: 4px;
+    background: linear-gradient(90deg, var(--secondary-purple), var(--accent-purple));
+    margin: 15px auto 0; border-radius: 2px;
+}
+
+/* About Section */
+#about .about-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+.profile-pic-wrapper { /* Contenedor para la imagen de perfil */
+    flex-shrink: 0; /* Evita que se encoja */
+}
+#about .profile-pic {
+    width: clamp(200px, 25vw, 300px);
+    height: clamp(200px, 25vw, 300px);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 8px solid var(--light-purple);
+    box-shadow: 0 0 30px var(--shadow-color);
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.6s ease;
+}
+#about .profile-pic:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 10px 40px var(--shadow-color);
+}
+#about .about-text { flex: 1; text-align: left; }
+#about .about-text p { margin-bottom: 1.2rem; font-size: 1.05rem; color: var(--medium-text); }
+
+/* Parallax elements */
+.parallax-element {
+    transition: transform 0.2s cubic-bezier(0,0,0,1); /* Suaviza el movimiento parallax */
+}
+
+
+/* Process Section */
+#process h2::after { background: linear-gradient(90deg, var(--secondary-purple), var(--primary-purple));} /* Color diferente para el subrayado */
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 35px;
+    margin-top: 50px;
+}
+.process-step {
+    background-color: #fff; /* O var(--bg-light) si #process es blanco */
+    padding: 35px 30px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #eee; /* Borde sutil */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.process-step:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 35px var(--shadow-color);
+}
+.step-icon {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-purple), var(--secondary-purple));
+    color: var(--light-text); font-size: 1.8rem; font-weight: bold;
+    display: flex; justify-content: center; align-items: center;
+    margin: 0 auto 25px auto; font-family: var(--font-secondary);
+    box-shadow: 0 4px 10px rgba(145, 43, 188, 0.3);
+}
+.process-step h3 {
+    font-family: var(--font-primary); font-weight: 700;
+    color: var(--primary-purple); font-size: 1.3rem; margin-bottom: 12px;
+}
+.process-step p { font-size: 0.95rem; color: var(--medium-text); line-height: 1.7; }
+
+
+/* Portfolio Section */
+#portfolio { /* Ya tiene fondo especifico arriba */ }
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+}
+.portfolio-item {
+    position: relative; overflow: hidden; border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.portfolio-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px var(--shadow-color);
+}
+.portfolio-item img {
+    width: 100%; height: 280px; /* Altura fija para consistencia */
+    object-fit: cover; /* Asegura que la imagen cubra sin distorsionarse */
+    display: block; transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.portfolio-item:hover img { transform: scale(1.15); }
+.portfolio-item-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(80, 10, 120, 0.9) 80%);
+    color: var(--light-text); padding: 40px 25px 25px;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    text-align: left;
+}
+.portfolio-item:hover .portfolio-item-overlay { opacity: 1; transform: translateY(0); }
+.portfolio-item-overlay h3 {
+    font-family: var(--font-secondary); font-size: 1.6rem; margin: 0;
+}
+
+/* Skills Section */
+#skills { background-color: #fff; } /* Fondo blanco para esta sección */
+#skills h2::after {background: linear-gradient(90deg, var(--accent-purple), var(--secondary-purple));}
+
+.skills-list {
+    list-style: none; display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 20px; padding: 0;
+}
+.skills-list li {
+    background-color: var(--extra-light-purple);
+    color: var(--primary-purple);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1rem; font-weight: 500;
+    border: 1px solid var(--light-purple);
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.skills-list li:hover {
+    transform: translateY(-5px) scale(1.03);
+    background-color: var(--secondary-purple);
+    color: var(--light-text);
+    border-color: var(--secondary-purple);
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+/* Testimonials Section */
+#testimonials { background-color: var(--bg-medium); }
+.testimonial-slider {
+    max-width: 750px; margin: 0 auto; position: relative;
+    text-align: center; overflow: hidden; min-height: 300px;
+    background: #fff; padding: 40px; border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+.testimonial-item { display: none; animation: fadeIn 0.6s ease; }
+.testimonial-item.active { display: block; }
+.testimonial-item img {
+    width: 90px; height: 90px; border-radius: 50%; margin-bottom: 25px;
+    object-fit: cover; border: 5px solid var(--light-purple);
+    box-shadow: 0 0 15px var(--shadow-color);
+}
+.testimonial-item p {
+    font-size: 1.15rem; font-style: italic; color: var(--medium-text);
+    margin-bottom: 20px; line-height: 1.8;
+}
+.testimonial-item h4 {
+    font-size: 1rem; color: var(--primary-purple); font-weight: bold; font-style: normal;
+}
+.slider-controls { margin-top: 30px; text-align: center; }
+.slider-controls button {
+    background-color: var(--secondary-purple); color: white; border: none;
+    padding: 12px 18px; margin: 0 8px; border-radius: 8px; cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease; font-size: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.slider-controls button:hover {
+    background-color: var(--primary-purple);
+    transform: scale(1.1);
+}
+
+
+/* Contact Section */
+#contact {
+    text-align: center;
+    background: linear-gradient(135deg, var(--secondary-purple) 0%, var(--primary-purple) 100%);
+    color: var(--light-text);
+}
+#contact h2 { color: var(--light-text); }
+#contact h2::after { background-color: var(--light-purple); }
+#contact p { margin-bottom: 30px; font-size: 1.1rem; }
+#contact .cta-button {
+    background-color: var(--light-text); color: var(--primary-purple);
+    border: 2px solid var(--light-text);
+}
+#contact .cta-button:hover {
+    background-color: transparent; color: var(--light-text);
+    transform: translateY(-5px) scale(1.05); /* Hereda el hover general */
+    box-shadow: 0 6px 18px rgba(255,255,255,0.2);
+}
+.social-links { margin-top: 40px; }
+.social-links a {
+    color: var(--light-text); text-decoration: none; margin: 0 18px;
+    font-size: 1.2rem; transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
+}
+.social-links a:hover { color: var(--light-purple); transform: translateY(-3px) scale(1.1); }
+
+
+/* Footer */
+footer {
+    background-color: var(--dark-text); color: #a0a0a0;
+    text-align: center; padding: 30px 0; font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    display: none; position: fixed; z-index: 1001;
+    left: 0; top: 0; width: 100%; height: 100%;
+    overflow-y: auto; /* Permitir scroll vertical si el contenido es largo */
+    background-color: rgba(30,0,50,0.85); /* Fondo oscuro púrpura translúcido */
+    animation: fadeIn 0.4s ease;
+}
+.modal-content {
+    background-color: #fff; margin: 8% auto; padding: 35px;
+    border-radius: 10px; width: 90%; max-width: 700px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: slideInUpModal 0.5s ease-out; text-align: center;
+}
+.close-button {
+    color: var(--dark-text); position: absolute; top: 15px; right: 25px;
+    font-size: 2.8rem; font-weight: bold; cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.close-button:hover, .close-button:focus {
+    color: var(--secondary-purple); transform: rotate(90deg) scale(1.1);
+}
+#modalImage {
+    width: 100%; max-height: 400px; object-fit: cover;
+    border-radius: 8px; margin-bottom: 25px;
+    border: 1px solid #eee;
+}
+#modalTitle {
+    font-family: var(--font-secondary); color: var(--primary-purple);
+    font-size: clamp(1.8rem, 4vw, 2.2rem); margin-bottom: 15px;
+}
+#modalDescription {
+    font-size: 1.05rem; margin-bottom: 30px; line-height: 1.7; color: var(--medium-text);
+}
+.modal-project-link {
+    background-color: var(--secondary-purple); color: var(--light-text);
+    padding: 12px 30px;
+}
+.modal-project-link:hover {
+    background-color: var(--primary-purple); color: var(--light-text);
+    border-color: transparent; /* Ya tiene borde transparente por defecto, se mantiene */
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(106, 13, 173, 0.3);
+}
+
+
+/* Scroll to Top Button */
+#scrollToTopBtn {
+    position: fixed; bottom: 25px; right: 25px;
+    background: linear-gradient(135deg, var(--secondary-purple), var(--primary-purple));
+    color: var(--light-text); border: none; border-radius: 50%;
+    width: 55px; height: 55px; font-size: 26px;
+    text-align: center; line-height: 55px; cursor: pointer;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease;
+    z-index: 999; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(106, 13, 173, 0.4);
+}
+#scrollToTopBtn:hover {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 6px 18px rgba(106, 13, 173, 0.5);
+}
+#scrollToTopBtn.visible { opacity: 1; visibility: visible; }
+
+/* Reduce space between project description and mockups */
+#project-description {
+    padding-bottom: 40px; /* Reduced from 100px, adjust as needed */
+}
+
+#project-mockups {
+    padding-top: 40px;    /* Reduced from 100px, adjust as needed */
+}
+
+
+/* Animaciones Keyframes Generales */
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); }}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); }}
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); }}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; }}
+@keyframes slideInUpModal { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); }}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    #about .about-content { gap: 30px; }
+    .portfolio-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+	
+	
+	
+	  #project-labirix-content h2,
+    #project-labirix-content h3,
+    #project-labirix-content h4 {
+        text-align: center;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #project-labirix-content .project-text-image-layout > p {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 1.5em;
+        text-align: justify;
+    }
+
+    /*
+     * TARGET: All content blocks that lay out text and images.
+     * ACTION: Stack all items vertically and center them.
+    */
+    #project-labirix-content .project-text-image-layout .content-block {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /*
+     * TARGET: Text content within a flex layout.
+     * ACTION: Ensure it takes up a responsive width and has space below it.
+    */
+    #project-labirix-content .text-wrapper {
+        max-width: 90%;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    /*
+     * TARGET: Image containers with inline styles (e.g., style="max-width: 45%;").
+     * ACTION: Force them to a responsive, larger width on mobile.
+     * NOTE: The `!important` is necessary here to override the inline style.
+    */
+    #project-labirix-content .image-container {
+        max-width: 90% !important;
+    }
+
+    /*
+     * TARGET: Large image blocks with fixed pixel widths (e.g., style="max-width: 450px;").
+     * ACTION: Force them to a responsive, percentage-based width.
+     * NOTE: The `!important` is necessary here to override the inline style.
+    */
+    #project-labirix-content .content-block.full-width-image-container {
+        max-width: 95% !important;
+    }
+
+    /* ==========================================================================
+       INICIO: AJUSTES PARA IMÁGENES DE COLOR VAIKAVA EN MÓVIL
+       ========================================================================== */
+    
+    .image-column-stacked {
+        flex-direction: row;          /* Coloca los .image-container hijos uno al lado del otro */
+        justify-content: center;      /* Centra los .image-container horizontalmente dentro de este bloque */
+        align-items: center;          /* Alinea verticalmente (útil si las imágenes/contenedores tuvieran alturas diferentes) */
+        
+        width: 100%;                  /* Hace que .image-column-stacked use todo el ancho que le permite su contenedor padre (.content-block) */
+        max-width: 90%;               /* Limita su ancho máximo al 90% del contenedor padre. */
+                                      /* Esto lo alinea visualmente con .text-wrapper que también tiene max-width: 90% en móvil. */
+                                      /* Nota: .image-column-stacked ya es centrado horizontalmente por su padre .content-block, 
+                                         que en móvil tiene 'align-items: center'. */
+        
+        margin-top: 20px;             /* Añade un espacio superior para separarlo del bloque de texto anterior. Ajusta si es necesario. */
+        gap: 15px;                    /* Define el espacio horizontal entre las dos imágenes. Ajusta si es necesario. */
+        
+        /* Las siguientes propiedades son heredadas o sobreescritas de las reglas de escritorio: */
+        /* max-width: 40%; (de escritorio) es sobreescrito por max-width: 90%; aquí. */
+        /* flex-shrink: 0; (de escritorio) puede mantenerse, no es crítico para este layout. */
+    }
+
+    .image-column-stacked .image-container {
+        /* Hacemos que cada .image-container (cada imagen de color) sea flexible y comparta el espacio. */
+        flex-grow: 1;                 /* Permite que el contenedor crezca para ocupar el espacio disponible. */
+        flex-shrink: 1;               /* Permite que el contenedor se encoja si no hay suficiente espacio. */
+        flex-basis: 0;                /* Base de tamaño antes de distribuir espacio. Con grow=1, se distribuirán equitativamente. */
+                                      /* Esto hará que cada uno ocupe aproximadamente (AnchoDeImageColumnStacked - Gap) / 2 */
+
+        width: auto;                  /* Anula el width: 100% de la regla específica de escritorio para '.image-column-stacked .image-container'. */
+        
+        /* IMPORTANTE: Anular el max-width de la regla general de .image-container en móvil. */
+        /* La regla general '.image-container' en móvil tiene 'max-width: 90% !important;', lo cual haría cada imagen demasiado ancha. */
+        /* 'max-width: none !important;' quita esa restricción para estos elementos específicos, permitiendo que flexbox los dimensione correctamente. */
+        max-width: none !important;   
+                                      
+        /* Anular los márgenes automáticos de la regla general de .image-container en móvil, ya que flexbox se encarga del centrado. */
+        margin-left: 0 !important;    
+        margin-right: 0 !important;   
+        margin-bottom: 0;             /* Mantiene el margin-bottom en 0, que ya estaba en la regla de escritorio para estos elementos. */
+
+        /* Otras propiedades de .image-container como padding, border, background-color, etc., se mantienen. */
+    }
+	
+	
+    /* ==========================================================================
+       INICIO: AJUSTES PARA IMÁGENES DE COLOR VAIKAVA EN MÓVIL (REVISIÓN 2)
+       ========================================================================== */
+
+    /* Contenedor de las dos imágenes de colores */
+    #project-fotografia-content .project-text-image-layout .content-block .image-column-stacked {
+        display: flex !important;             /* Asegurar display flex */
+        flex-direction: row !important;       /* Hijos en fila */
+        justify-content: center !important;   /* Centrar hijos horizontalmente */
+        align-items: stretch !important;      /* Estirar hijos verticalmente (o center si prefieres y tienen alturas fijas) */
+        gap: 15px !important;                 /* Espacio entre las imágenes */
+        width: 100% !important;               /* Ocupar el ancho del padre (.content-block) */
+        max-width: 90% !important;            /* Que no exceda el 90% (para alinearse con text-wrapper si .content-block centra) */
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+        margin-left: auto !important;         /* Para centrar el propio .image-column-stacked si .content-block no lo hace */
+        margin-right: auto !important;        /* Para centrar el propio .image-column-stacked si .content-block no lo hace */
+        padding: 0 !important;                /* Resetear padding si lo tuviera */
+        /* background-color: yellow; */ /* Temporal para depuración: ver si este bloque se selecciona */
+    }
+
+    /* Cada imagen de color individual (.image-container) DENTRO de .image-column-stacked */
+    #project-fotografia-content .project-text-image-layout .content-block .image-column-stacked > .image-container {
+        flex: 1 1 0px !important;         /* Repartir espacio equitativamente, base de 0px */
+        display: block !important;        /* Asegurar que el contenedor sea block */
+        
+        /* Anulaciones cruciales de estilos generales de .image-container */
+        width: auto !important;           /* Permitir que flexbox determine el ancho */
+        max-width: none !important;       /* MUY IMPORTANTE: anular el max-width: 90% !important general */
+        
+        margin: 0 !important;             /* Resetear todos los márgenes (top, right, bottom, left) */
+        padding: 10px !important;         /* Re-aplicar padding si la regla general lo tiene y se perdió */
+                                          /* Ajusta el padding si el original de .image-container es diferente */
+        border: 1px solid var(--light-purple) !important; /* Re-aplicar borde si se perdió */
+        background-color: var(--extra-light-purple) !important; /* Re-aplicar fondo si se perdió */
+        /* background-color: lightblue; */ /* Temporal para depuración: ver si estos bloques se seleccionan */
+    }
+
+    /* La imagen <img> dentro de cada .image-container */
+    #project-fotografia-content .project-text-image-layout .content-block .image-column-stacked > .image-container img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        border-radius: 4px !important; /* Si las imágenes deben tener bordes redondeados */
+    }
+
+    /* ==========================================================================
+       FIN: AJUSTES PARA IMÁGENES DE COLOR VAIKAVA EN MÓVIL (REVISIÓN 2)
+       ========================================================================== */
+
+    /* ... Tus otros estilos móviles existentes continúan aquí ... */
+
+	
+
+	
+    header .container { flex-direction: row; }
+    .menu-toggle { display: block; }
+    nav {
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background: linear-gradient(180deg, var(--secondary-purple), var(--primary-purple) 90%);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        padding: 0; /* Sin padding cuando está cerrado */
+    }
+    nav.active {
+        max-height: calc(100vh - 70px); /* Ajusta según la altura del header */
+        overflow-y: auto;
+        padding: 1rem 0; /* Padding cuando está abierto */
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    nav ul { flex-direction: column; align-items: center; }
+    nav ul li { margin: 12px 0; width: 100%; text-align: center; }
+    nav ul li a { display: block; padding: 12px; font-size: 1.1rem; }
+    nav ul li a:hover { background-color: rgba(255,255,255,0.08); border-bottom: none; transform: translateY(0); }
+    nav ul li a::after { display: none; } /* Ocultar línea animada en móvil */
+
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content .subtitle { font-size: 1.3rem; }
+
+    #about .about-content { flex-direction: column; text-align: center; }
+    #about .profile-pic { width: 200px; height: 200px; margin-bottom: 25px; }
+    #about .about-text { text-align: center;padding: 0 20px }
+    
+    .portfolio-grid { grid-template-columns: 1fr; } /* Una columna en móviles */
+    .process-steps { grid-template-columns: 1fr; }
+
+    .modal-content { width: 90%; margin: 15% auto; padding: 25px; }
+    #modalTitle { font-size: 1.6rem; }
+
+    #scrollToTopBtn { width: 45px; height: 45px; font-size: 22px; line-height: 45px; bottom: 15px; right: 15px;}
+    .social-links a { margin: 0 12px; }
+	
+	    #project-description .project-content {
+        padding-left: 20px;  /* Espacio extra a la izquierda del texto */
+        padding-right: 20px; /* Espacio extra a la derecha del texto */
+    }
+
+}
+
+
+/* ==========================================================================
+   INICIO: ESTILOS DEL FLIPBOOK - Pega esto al final de tu archivo CSS
+   ========================================================================== */
+
+.book-section {
+    /* Ajusta estas propiedades según necesites para integrarlo en tu layout */
+    /* height: 100vh; /* Puedes comentar o cambiar esto si no quieres que ocupe toda la altura */
+    width: 100%; /* Se adaptará al contenedor padre donde lo coloques */
+    /* padding: 40px 0; /* Ajusta o elimina el padding si es necesario */
+    display: flex; /* Para centrar el libro si .book-section es el contenedor directo */
+    justify-content: center;
+    align-items: center;
+    text-align: center; /* Para cualquier texto fuera del .container del libro */
+    margin-top: 20px; /* Ejemplo: añade un margen si lo necesitas */
+    margin-bottom: 60px; /* Ejemplo: añade un margen si lo necesitas */
+}
+
+/* Contenedor específico del libro. El `>` ayuda a evitar conflictos con otros .container */
+/* Contenedor específico del libro. El > ayuda a evitar conflictos con otros .container */
+.book-section > .container {
+    height: 400px;
+    width: 500px;
+    position: relative;
+    perspective: 1200px;
+    transform: scale(1); /* Estado base de la escala */
+    transition: transform 0.3s ease-out; /* Aplicar transición aquí */
+    /* Si ya tenías otros estilos aquí, mantenlos */
+}
+
+.book-section > .container > .right {
+    position: absolute;
+    height: 100%;
+    width: 50%; /* Cada 'página' es la mitad del contenedor del libro */
+    transition: transform 0.7s ease-in-out, z-index 0s 0.35s; /* z-index transition delay */
+    transform-style: preserve-3d;
+    right: 0;
+    transform-origin: left; /* Las páginas giran desde su borde izquierdo */
+    cursor: pointer; /* Indica que las páginas son clickables */
+}
+
+.book-section > .container > .right > figure.front,
+.book-section > .container > .right > figure.back {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-size: cover; /* Para que la imagen cubra toda la página */
+    background-position: center center; /* Centra la imagen */
+    background-repeat: no-repeat;
+    backface-visibility: hidden;
+    background-color: white; /* Color base del papel */
+    overflow: hidden;
+}
+
+.book-section > .container > .right > figure.front {
+    border-radius: 0 10px 10px 0; /* Bordes redondeados para la parte derecha de la página */
+    box-shadow: 2px 2px 15px -2px rgba(0, 0, 0, 0.2);
+}
+
+.book-section > .container > .right > figure.back {
+    border-radius: 10px 0 0 10px; /* Bordes redondeados para la parte izquierda de la página */
+    box-shadow: -2px 2px 15px -2px rgba(0, 0, 0, 0.2);
+    transform: rotateY(180deg); /* La cara trasera está girada por defecto */
+}
+
+.book-section > .container > .right.flip {
+    transform: rotateY(-180deg);
+}
+
+.book-section > .container > .right.flip::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 10px 10px 0; /* Para la sombra que se aplica a la página girada */
+    background-color: rgba(0, 0, 0, 0.05); /* Sombra muy sutil */
+}
+
+/* Estilos para la portada y contraportada si tienen contenido de texto */
+/* Asegúrate de que estos IDs #cover y #back-cover sean únicos o usa clases más específicas si es necesario */
+.book-section > .container > .right > figure.front#cover,
+.book-section > .container > .right > figure.back#back-cover {
+    background-color: #ffcb63; /* Color de fondo para portada/contraportada */
+    font-family: Calibri, sans-serif; /* O hereda de tu body */
+    text-align: left;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Asegúrate que el color de fondo de la imagen no tape esto si usas ambos */
+}
+
+.book-section > .container > .right > figure.front#cover h1 {
+    color: #fff;
+    margin-top: 0;
+}
+
+.book-section > .container > .right > figure.front#cover p {
+    color: rgba(0, 0, 0, 0.8);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   FIN: ESTILOS DEL FLIPBOOK
+   ========================================================================== */
+
+/* /* ==========================================================================
+   INICIO: ESTILOS PARA ZOOM DEL FLIPBOOK (CORREGIDO)
+   ========================================================================== */
+
+/* Asegúrate de que .book-section tenga un contexto de posicionamiento.
+   Si ya tienes una regla para .book-section en otra parte de tu CSS,
+   simplemente añade 'position: relative;' a ESA regla existente.
+   Si no, esta regla aquí abajo lo solucionará. */
+.book-section {
+    position: relative; /* CRUCIAL para posicionar el botón de zoom-in correctamente */
+    /* Mantén cualquier otro estilo que ya tuvieras para .book-section, como: */
+    /* display: flex; */
+    /* justify-content: center; */
+    /* align-items: center; */
+    /* text-align: center; */
+    /* margin-top: 20px; */
+    /* margin-bottom: 20px; */
+    /* width: 100%; */
+}
+
+.flipbook-action-btn {
+    position: absolute;
+    background-color: rgba(40, 40, 40, 0.7); /* Fondo un poco más visible */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;  /* Botón un poco más pequeño */
+    height: 45px; /* Botón un poco más pequeño */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    z-index: 50;
+}
+
+.flipbook-action-btn svg {
+    width: 24px;  /* Icono un poco más pequeño */
+    height: 24px; /* Icono un poco más pequeño */
+}
+
+.flipbook-action-btn:hover {
+    background-color: rgba(0, 0, 0, 0.9); /* Más oscuro en hover */
+    transform: scale(1.1);
+}
+
+/* Botón para hacer Zoom In (Pantalla Completa) */
+#flipbook-zoom-in-btn {
+    bottom: 15px; /* Más cerca del borde inferior */
+    right: 15px;  /* Más cerca del borde derecho */
+	 /* NUEVOS ESTILOS PARA CAMBIAR EL COLOR */
+    background-color: var(--secondary-purple); /* Usa tu morado primario */
+    color: var(--light-text); /* Asegura que el icono SVG sea blanco/claro */
+}
+
+/* Opcional: Cambiar el color en hover si quieres que sea diferente */
+#flipbook-zoom-in-btn:hover {
+    background-color: var(--primary-purple); /* Un morado un poco más claro en hover */
+    /* color: var(--light-text);  El color del icono puede seguir siendo el mismo */
+}
+
+/* Botón para Zoom Out (Cerrar Pantalla Completa) */
+#flipbook-zoom-out-btn {
+    display: none; /* Oculto por defecto */
+    bottom: 20px;  /* <<< CAMBIADO: Ahora en la parte inferior */
+    right: 20px;   /* Se mantiene a la derecha */
+    position: fixed;
+    z-index: 2002;
+    background-color: rgba(20, 20, 20, 0.75);
+}
+/* Estilos para cuando el flipbook está en modo Zoom */
+.book-section.zoomed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85); /* Fondo oscuro para el modo zoom */
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.book-section.zoomed #flipbook-zoom-in-btn {
+    display: none; /* Ocultar botón de zoom-in cuando está ampliado */
+}
+
+.book-section.zoomed #flipbook-zoom-out-btn {
+    display: flex; /* Mostrar botón de zoom-out cuando está ampliado */
+}
+
+/* Ajustar el tamaño del contenedor del libro (.container) cuando está en zoom */
+.book-section.zoomed > .container {
+    transform: scale(1.4); /* O el valor que tengas para el zoom */
+    /* La propiedad 'transition' se ha movido a la regla base '.book-section > .container' */
+}
+
+/* Evitar scroll en el body cuando el flipbook está en zoom */
+body.flipbook-zoomed-active {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   FIN: ESTILOS PARA ZOOM DEL FLIPBOOK (CORREGIDO)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: ESTILOS RESPONSIVE PARA FLIPBOOK EN MÓVIL (VERSIÓN CORREGIDA Y DETALLADA)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    #project-description h2 { /* Target the H2 within this specific section */
+        padding-left: 20px;   /* Add 20px padding to match .project-content */
+        padding-right: 20px;  /* Add 20px padding to match .project-content */
+    }
+	
+    /* --- Ajustes para el layout de .book-section en móvil --- */
+    .book-section {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        /* align-items: center; ya está en la regla base y funciona bien para centrar */
+        margin-bottom: 30px; /* Reducir margen inferior en móvil */
+    }
+
+    /* Ordenar los elementos y ajustar márgenes */
+    .book-section > .container { /* El flipbook */
+        order: 1; /* El libro va primero */
+        margin-bottom: 30px; /* Espacio antes de los botones "Ver Arte/Poemas" */
+        /* Las dimensiones width: 85vw; height: calc(85vw * 0.8); ya están definidas abajo y deberían funcionar bien ahora */
+    }
+
+    #show-poems-btn,
+    #show-art-btn {
+        /* Se mostrarán en orden DOM si ambos tienen el mismo 'order'.
+           Para un orden explícito, se usan valores diferentes. */
+        margin-left: auto !important;  /* Sobrescribir estilo inline y centrar */
+        margin-right: auto !important; /* Sobrescribir estilo inline y centrar */
+        margin-top: 0; 
+        margin-bottom: 15px; /* Espacio entre botones si se apilan, o debajo del último */
+        width: 70%; /* Hacerlos más anchos en móvil */
+        max-width: 280px; /* Pero no demasiado anchos */
+        min-width: 180px;
+        /* z-index: 45; se mantiene del inline style, si causa problemas, considerar eliminarlo del HTML. */
+    }
+    
+    #show-poems-btn {
+      order: 2; /* Botón de poemas después del libro */
+    }
+    #show-art-btn {
+      order: 3; /* Botón de arte después del de poemas */
+    }
+
+    /* Los botones de zoom (flipbook-action-btn) ya tienen posicionamiento absoluto/fijo, 
+       por lo que 'order' no afecta su posición visual. */
+
+    /* --- Ajustes Generales del Flipbook en Móvil (Estado Normal) --- */
+    .book-section > .container {
+        width: 85vw; 
+        height: calc(85vw * 0.8); /* Proporción original de 500/400 = 0.8 */
+        perspective: 1000px;
+        transform: scale(1) rotate(0deg); /* Estado base explícito */
+        transform-origin: center center; /* Asegurar origen para rotación */
+        transition: transform 0.4s ease-in-out, width 0.4s ease-in-out, height 0.4s ease-in-out;
+    }
+
+    /* --- Ajustes del Flipbook en Modo Zoom en Móvil --- */
+    .book-section.zoomed > .container {
+        transform: scale(1.1); /* Solo un pequeño zoom. Ajusta 1.1 a 1.05 o 1.15 si prefieres. */        
+        width: 85vw;  /* Mantenemos como en el estado normal de móvil */
+        height: calc(85vw * 0.8); /* Mantenemos como en el estado normal de móvil */
+    }
+
+    /* --- Botones de zoom del flipbook (sin cambios respecto a la versión anterior funcional) --- */
+    .flipbook-action-btn {
+        width: 42px;
+        height: 42px;
+    }
+    .flipbook-action-btn svg {
+        width: 22px;
+        height: 22px;
+    }
+    #flipbook-zoom-in-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+    #flipbook-zoom-out-btn {
+        bottom: 20px;
+        right: 20px;
+        top: auto;
+    }
+}
+
+/* ==========================================================================
+   FIN: ESTILOS RESPONSIVE PARA FLIPBOOK EN MÓVIL (VERSIÓN CORREGIDA Y DETALLADA)
+   ========================================================================== */
+
+/* ==========================================================================
+   INICIO: ESTILOS DEL CAROUSEL 3D (BASE FUNCIONAL + RESPONSIVIDAD TAMAÑO Y VELOCIDAD)
+   ========================================================================== */
+
+/* La importación de Orbitron está eliminada */
+
+/* CSS Variables for the Carousel - Originales que funcionaban con el JS */
+:root {
+    /* Valores base para escritorio */
+    --rotation-time-ms: 40000; /* Tiempo para una rotación completa en milisegundos (ej: 40 segundos) */
+    --item-width: 280px;
+    --item-height: 180px;
+    --radius-multiplier: 1.3;
+    --perspective: 1200px;
+    --zoom-scale: 1.7;
+    --zoom-translateZ: 100px;
+    --float-duration: 7s;
+    --float-amplitude-y: 5px;
+    --float-amplitude-z: 3px;
+    --drag-friction: 0.92;
+    --drag-sensitivity-factor: 0.3;
+
+    /* COLORES ADAPTADOS a tu tema (estos deberían estar bien) */
+    --carousel-glow-color: var(--light-purple);
+    --carousel-item-border-color: var(--secondary-purple);
+    --carousel-item-face-bg: var(--extra-light-purple);
+    --carousel-item-back-bg: var(--bg-light);
+    --carousel-button-bg: var(--primary-purple);
+    --carousel-button-hover-bg: var(--secondary-purple);
+    --carousel-button-text-color: var(--light-text);
+    --carousel-item-text-color: var(--primary-purple);
+    --carousel-item-back-text-color: var(--medium-text);
+}
+
+/* ... (el resto del CSS hasta los media queries sigue igual que la versión anterior que te funcionó) ... */
+
+.project-mockups-carousel-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    width: 100%;
+    user-select: none;
+    font-family: var(--font-primary);
+}
+
+.scene {
+    width: var(--item-width);
+    height: var(--item-height);
+    perspective: var(--perspective);
+    margin: 40px auto 70px auto;
+    position: relative;
+    z-index: 1;
+    cursor: grab;
+    max-width: 100%;
+}
+
+.scene.is-dragging {
+    cursor: grabbing;
+}
+
+.carousel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+@keyframes itemFloat {
+    0%, 100% { transform: translateY(0) translateZ(0); }
+    25% { transform: translateY(calc(var(--float-amplitude-y) * -0.5)) translateZ(calc(var(--float-amplitude-z) * 0.3));}
+    50% { transform: translateY(var(--float-amplitude-y)) translateZ(var(--float-amplitude-z));}
+    75% { transform: translateY(calc(var(--float-amplitude-y) * -0.2)) translateZ(calc(var(--float-amplitude-z) * 0.6));}
+}
+
+.carousel-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--item-width);
+    height: var(--item-height);
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.item-float-wrapper {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: itemFloat var(--float-duration) ease-in-out infinite;
+}
+
+.carousel-item.is-active {
+    opacity: 1;
+}
+
+.carousel-item.is-active .item-face {
+    border-color: var(--carousel-glow-color);
+    box-shadow: 0 0 15px var(--carousel-glow-color), 0 0 6px var(--carousel-glow-color) inset;
+}
+
+.carousel-item .item-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border: 2px solid var(--carousel-item-border-color);
+    box-shadow: 0 0 8px var(--carousel-item-border-color), 0 0 2px var(--carousel-item-border-color) inset;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--carousel-item-face-bg);
+    color: var(--carousel-item-text-color);
+}
+
+.carousel-item .item-back {
+    background-color: var(--carousel-item-back-bg);
+    transform: rotateY(180deg);
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 5px var(--accent-purple);
+
+}
+
+.carousel-item .item-back span {
+    transform: rotateY(180deg);
+    display: block;
+    color: var(--carousel-item-back-text-color);
+    font-size: 0.7em;
+    padding: 10px;
+    text-align: center;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    filter: brightness(0.95) contrast(1.05) saturate(1.1);
+    transition: filter 0.3s ease;
+    pointer-events: none;
+}
+
+.carousel-item.is-active img {
+    filter: brightness(1) contrast(1.1) saturate(1.2);
+}
+
+.carousel-item.is-zoomed .item-float-wrapper {
+    animation-play-state: paused;
+}
+
+.carousel-item.is-zoomed {
+    z-index: 100;
+    cursor: zoom-out;
+    opacity: 1 !important;
+}
+
+.carousel-item.is-zoomed .item-face {
+    border-color: var(--carousel-glow-color) !important;
+    box-shadow: 0 0 25px var(--carousel-glow-color), 0 0 12px var(--carousel-glow-color) inset !important;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-button {
+    background-color: var(--carousel-button-bg);
+    color: var(--carousel-button-text-color);
+    border: 1px solid var(--carousel-glow-color);
+    padding: 10px 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 0 6px transparent;
+    font-family: var(--font-primary);
+}
+
+.nav-button:hover {
+    background-color: var(--carousel-button-hover-bg);
+    box-shadow: 0 0 12px var(--carousel-glow-color);
+    transform: translateY(-2px);
+}
+
+.nav-button:active {
+    transform: translateY(0px);
+}
+
+
+/* ==============================================================
+   AJUSTES DE RESPONSIVIDAD PARA TAMAÑO Y VELOCIDAD DEL CARRUSEL EN MÓVILES
+   ============================================================== */
+@media (max-width: 768px) { /* Para tablets y móviles más grandes */
+    :root {
+        /* Reducir tamaño de los ítems */
+        --item-width: 200px;
+        --item-height: 130px;
+        --radius-multiplier: 1.1;
+        --zoom-scale: 1.6;
+        --zoom-translateZ: 70px;
+
+        /* CAMBIO: Ajustar velocidad de rotación para móviles */
+        /* Un valor MÁS ALTO aquí hará que la rotación sea MÁS LENTA */
+        /* Si el valor de escritorio es 40000ms, prueba con 50000ms o 60000ms para móviles */
+        --rotation-time-ms: 40000; /* Ejemplo: 55 segundos para una rotación completa */
+    }
+
+    .scene {
+        margin: 30px auto 50px auto;
+    }
+
+    .nav-button {
+        padding: 8px 15px;
+        font-size: 0.8em;
+    }
+
+    .nav-buttons {
+        gap: 10px;
+    }
+}
+
+
+@media (max-width: 480px) { /* Para móviles más pequeños */
+    :root {
+        /* Reducir aún más el tamaño de los ítems */
+        --item-width: 160px;
+        --item-height: 105px;
+        --radius-multiplier: 1.0;
+        --zoom-scale: 1.5;
+        --zoom-translateZ: 50px;
+
+        /* CAMBIO: Ajustar velocidad de rotación para móviles pequeños */
+        /* Puedes mantenerla igual que en 768px o ajustarla más si quieres */
+        /* Por ejemplo, si quieres que sea aún más lento en pantallas muy pequeñas: */
+        --rotation-time-ms: 65000; /* Ejemplo: 65 segundos para una rotación completa */
+    }
+
+    .scene {
+        margin: 25px auto 40px auto;
+    }
+    .nav-button {
+        padding: 7px 12px;
+        font-size: 0.75em;
+    }
+	
+	    /* NUEVO/AJUSTADO: Ocultar el botón de autoplay SOLO en móviles muy pequeños */
+#toggle-autoplay-button,
+#toggle-autoplay-button2,
+#toggle-autoplay-button3 {
+    display: none !important;
+}
+}
+
+/* ==========================================================================
+   FIN: ESTILOS DEL CAROUSEL 3D
+   ========================================================================== */
+
+/* Add this to your style.css */
+.initially-hidden {
+    display: none !important; /* Hides the element */
+}
+
+/* Nuevo estilo para los botones "Ver Arte" y "Ver Poemas" */
+.cta-button-purple {
+    display: inline-block;
+    background-color: var(--secondary-purple); /* Fondo morado primario */
+    color: var(--light-text); /* Texto blanco */
+    padding: 12px 30px; /* Ajusta el padding si es necesario, similar al .cta-button */
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    cursor: pointer; /* Asegurar que se vea como un botón */
+}
+
+.cta-button-purple:hover {
+    background-color: var(--primary-purple); /* Morado secundario en hover */
+    color: var(--light-text);
+    /* border: 2px solid var(--light-text); Eliminar o ajustar borde en hover si se prefiere */
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Ocultar botones de carrusel cuando el flipbook está zoomeado */
+.book-section.zoomed #show-art-btn,
+.book-section.zoomed #show-poems-btn {
+    display: none !important; /* Usamos !important para asegurar que se oculte */
+}
+
+/* Nuevas clases para animación controlada por JS */
+.animate-hero-paragraph {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.animate-hero-button {
+    animation: zoomIn 1s ease-out forwards;
+}
+/* ==========================================================================
+   NUEVOS ESTILOS PARA PROYECTO FOTOGRAFIA OLVIDO (versión 2)
+   ========================================================================== */
+/* ==========================================================================
+   NUEVOS ESTILOS PARA PROYECTO FOTOGRAFIA OLVIDO (CON FLEXBOX)
+   ========================================================================== */
+
+#project-fotografia-content {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    /* Puedes definir un background-color aquí si lo deseas, o dejar que herede */
+    /* background-color: #fff; */
+}
+
+
+#project-fotografia-content h2 {
+    font-family: var(--font-secondary);       /* Mantenemos la familia de fuente */
+    color: var(--secondary-purple);           /* Usamos un morado menos intenso */
+    font-size: clamp(1.5rem, 3vw, 1.9rem);  /* Hacemos la fuente más pequeña */
+    font-weight: 700;                         /* Aseguramos que siga siendo bold si Playfair lo necesita */
+    margin-top: 0px;                         /* Puedes ajustar el espaciado si es necesario */
+    margin-bottom: 15px;                      /* Reducimos un poco el margen inferior */
+    text-align: left;
+    position: relative;
+    padding-bottom: 6px;                      /* Reducimos un poco el padding inferior */
+}
+
+#project-fotografia-content h2::after {
+    content: '';
+    display: block;
+    width: 45px;                              /* Línea más corta */
+    height: 2px;                              /* Línea más delgada */
+    background: var(--accent-purple);         /* Usamos un morado más claro para la línea */
+    margin: 8px 0 0 0; 
+    border-radius: 1px;
+}
+
+/* Estos estilos para el h2 centrado (si lo sigues usando como en "Imágenes del olvido") 
+   heredarán los cambios de tamaño y color de arriba, solo se ajusta la alineación del ::after */
+#project-fotografia-content h2[style*="text-align:center"] {
+    text-align: center !important; 
+}
+#project-fotografia-content h2[style*="text-align:center"]::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Estilo para el H2 "IMÁGENES DEL OLVIDO" para centrarlo (usando el style inline del HTML) */
+#project-fotografia-content h2[style*="text-align:center"] {
+    text-align: center !important; /* Asegurar centrado */
+}
+#project-fotografia-content h2[style*="text-align:center"]::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.project-text-image-layout .content-block {
+    display: flex;
+    align-items: center; /* Alinea verticalmente imagen y texto */
+    gap: 25px; /* Espacio entre imagen y texto */
+    margin-bottom: 30px;
+}
+
+/* Los bloques de content-block que solo tienen texto (sin imagen flotante) 
+   no necesitan ser flex. Se puede hacer más específico si es necesario, 
+   pero por ahora el display:flex no debería afectarles negativamente si no tienen múltiples hijos directos.
+   Si solo hay un <p> o varios <p> directos, se comportarán como block.
+   Si envuelves los párrafos de texto solo en un text-wrapper, tampoco debería haber problema. */
+
+/*
+.project-text-image-layout .content-block:not(:has(> .image-container)) {
+    display: block; 
+}
+*/
+/* O si no quieres usar :has por compatibilidad, puedes añadir una clase a los bloques solo de texto
+   y estilizarlos, o dejar que el flex no les afecte si solo tienen un hijo (ej. el <p>). */
+
+
+.project-text-image-layout .content-block p {
+    margin-bottom: 1em;
+    text-align: justify; /* Justificar texto en escritorio */
+}
+
+.image-container {
+    background-color: var(--extra-light-purple);
+    padding: 10px;
+    border: 1px solid var(--light-purple);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(106, 13, 173, 0.07);
+    margin-bottom: 15px; /* Mantenemos para el caso de stack vertical en móvil */
+    max-width: 40%; /* Ancho de la imagen en layout flex con texto al lado */
+    flex-shrink: 0; /* Evita que la imagen se encoja */
+	    /* === AÑADE ESTAS LÍNEAS PARA LA FLOTACIÓN === */
+    animation-name: itemFloat;
+    animation-duration: var(--float-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    /* Puedes añadir un retraso aleatorio si tienes muchas y quieres que no floten todas a la vez */
+    /* animation-delay: calc(var(--i, 0) * -0.5s);  Requiere JS para setear --i o hacerlo manualmente */
+    /* === FIN DE LAS LÍNEAS AÑADIDAS === */
+}
+
+
+.image-container.small-image {
+    max-width: 30%; /* Imágenes más pequeñas */
+}
+
+.text-wrapper {
+    flex-grow: 1; /* El texto ocupa el espacio restante */
+    /* max-width: 60%; Opcional: si quieres limitar el ancho del texto */
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+.image-container .caption,
+.content-block .caption { 
+    font-size: 0.85rem;
+    color: var(--medium-text);
+    text-align: center;
+    margin-top: 8px;
+    font-style: italic;
+    padding: 0 5px;
+}
+
+.content-block.full-width-image-container {
+    display: block; 
+    max-width: 70%; 
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    background-color: var(--extra-light-purple);
+    padding: 10px;
+    border: 1px solid var(--light-purple);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(106, 13, 173, 0.07);
+    text-align: center;
+	    /* === AÑADE ESTAS LÍNEAS PARA LA FLOTACIÓN === */
+    animation-name: itemFloat;
+    animation-duration: var(--float-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    /* === FIN DE LAS LÍNEAS AÑADIDAS === */
+
+}
+
+.content-block.full-width-image-container .standalone-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 4px;
+    box-shadow: none;
+    margin-bottom: 10px;
+}
+
+hr.section-divider {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(106, 13, 173, 0), rgba(106, 13, 173, 0.35), rgba(106, 13, 173, 0));
+    margin: 60px 0;
+}
+
+.bibliography p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5em;
+    line-height: 1.5;
+}
+.bibliography a {
+    color: var(--secondary-purple);
+    text-decoration: none;
+    word-break: break-all;
+}
+.bibliography a:hover {
+    text-decoration: underline;
+    color: var(--primary-purple);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #project-fotografia-content h2,
+    #project-fotografia-content h2[style*="text-align:center"] {
+        text-align: center;
+    }
+    #project-fotografia-content h2::after,
+    #project-fotografia-content h2[style*="text-align:center"]::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .project-text-image-layout .content-block {
+        flex-direction: column; /* Apila imagen y texto */
+        align-items: center; /* Centra los elementos apilados */
+    }
+    
+    /* Los bloques de content-block que solo tienen texto también se centrarán
+       debido al align-items:center. Si esto no es deseado, se puede ser más específico: */
+    .project-text-image-layout .content-block:not(:has(> .image-container)) {
+        align-items: stretch; /* Para que el texto ocupe el ancho */
+    }
+
+
+    .image-container {
+        max-width: 90% !important; /* Ancho de la imagen en móvil (aplica a .small-image también) */
+        margin-left: auto;
+        margin-right: auto;
+        /* margin-bottom: 20px; ya está en la regla base */
+    }
+
+    .text-wrapper {
+        width: 100%; 
+        max-width: 90%; /* Coincide con el ancho de la imagen */
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .project-text-image-layout .content-block .text-wrapper p,
+    .project-text-image-layout .content-block:not(:has(> .image-container)) p { /* También para bloques de solo texto */
+      text-align: left; /* O mantener justify si se prefiere en móvil */
+    }
+
+    .content-block.full-width-image-container {
+        max-width: 95%;
+    }
+    .content-block.full-width-image-container .standalone-image {
+        max-width: 100%;
+    }
+}
+
+/* === AÑADE ESTA NUEVA REGLA DEBAJO DE .image-container.small-image (o similar) === */
+.image-container-vertical {
+    max-width: 25%; /* Prueba con este valor. Puedes ajustarlo a 20%, 30%, etc., hasta que se vea bien */
+    /* Al ser vertical, al reducir su ancho, también se reducirá su altura proporcionalmente */
+}
+/* === FIN DE LA NUEVA REGLA === */
+
+.text-wrapper { /* Esta regla ya la tienes */
+    flex-grow: 1; 
+}
+/* Si aún tienes esta regla al final, puedes dejarla o incorporarla arriba */
+/* #project-fotografia-content {
+    background-color: #fff; 
+} */
+/* ==========================================================================
+   NUEVOS ESTILOS PARA PROYECTO FOTOGRAFIA OLVIDO (versión 2)
+   ========================================================================== */
+
+#project-fotografia-content {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    background-color: #fff; /* Opción 1: Fondo blanco puro */
+    /* O si prefieres el fondo --bg-light que usan las secciones impares: */
+    /* background-color: var(--bg-light); */
+    /* O si quieres que sea completamente transparente y herede del body: */
+    /* background-color: transparent; */
+    perspective: 1200px; /* Ajusta este valor según sea necesario */
+    transform-style: preserve-3d; /* Necesario para que la perspectiva afecte a los hijos */
+
+}
+
+/* ... el resto de tus estilos para #project-fotografia-content ... */
+
+@media (max-width: 768px) {
+    /* ... (otros estilos móviles que ya tienes) ... */
+
+    .content-block.full-width-image-container {
+        max-width: 95%; /* Permitir que la tarjeta sea más ancha en móviles */
+    }
+
+    /* Si la regla de .standalone-image en móvil era muy específica, verifica que no interfiera.
+       La imagen (.standalone-image) dentro de la tarjeta (.full-width-image-container)
+       debería seguir siendo max-width: 100% de su contenedor tarjeta. */
+	    .content-block.full-width-image-container .standalone-image { /* La imagen dentro de la tarjeta */
+        max-width: 100%; /* Asegura que llene la tarjeta */
+    }
+	
+	
+	
+/* Puedes colocar esto cerca de los otros estilos de #project-fotografia-content */
+#project-fotografia-content.section-padding { /* Más específico para anular */
+    padding-top: 40px; /* <<-- REDUCIDO (antes era 100px) */
+    padding-bottom: 100px; /* Mantenemos el padding inferior o ajústalo si es necesario */
+}
+	
+	#project-description.section-padding {
+    padding-bottom: 10px;
+}
+	
+	
+/* At the end of style.css - REVISED version */
+.project-text-image-layout .content-block.content-block-grid {
+    width: 100%; /* Ensure it takes full available width */
+    display: flex; /* Re-affirm display:flex if not inherited correctly */
+    flex-wrap: wrap; /* Keep for responsiveness if items might wrap */
+    justify-content: center; /* This is the key for centering */
+    /* You might already have gap and align-items from the base .content-block rule */
+}
+
+/* Your .image-container-flanking-item class is fine if you use it elsewhere,
+   but not needed for this specific fix if .content-block-grid works. */
+.image-container-flanking-item {
+    max-width: 25% !important; /* Adjust as needed */
+    flex-basis: 25% !important; /* Adjust as needed */
+}
+	
+	
+	/* Nuevos estilos para la columna de imágenes apiladas */
+.image-column-stacked {
+    display: flex;
+    flex-direction: column; /* Apila los elementos hijos verticalmente */
+    gap: 15px; /* Espacio entre las dos imágenes (ajusta si es necesario) */
+    
+    /* 
+       Para que esta columna ocupe un espacio similar al que ocuparía una
+       sola .image-container al lado del texto, podemos usar propiedades similares.
+       El .text-wrapper tiene flex-grow: 1, así que tomará el espacio sobrante.
+       Esta columna necesita un tamaño base.
+    */
+    max-width: 40%; /* O el ancho que consideres adecuado para la columna de imágenes */
+    flex-shrink: 0; /* Evita que se encoja si el texto es muy largo */
+}
+
+.image-column-stacked .image-container {
+    max-width: 100%; /* Cada image-container dentro ocupa el ancho completo de la columna */
+    width: 100%;     /* Asegura que use el ancho disponible en la columna */
+    margin-bottom: 0; /* Quitamos el margen inferior si usamos gap en el padre */
+    /* Las demás propiedades de .image-container (padding, border, etc.) se mantienen */
+}
+	
+	/* Al final de style.css o cerca de otras reglas de .content-block */
+
+/* Para bloques de contenido que solo tienen texto y deben fluir como párrafos normales */
+.project-text-image-layout .content-block.text-flow-normal {
+    display: block; /* Ensures child <p> tags stack vertically by default */
+    /* flex-direction and align-items are not applicable to display: block */
+}
+
+/* Estilos para los párrafos dentro de estos bloques */
+.project-text-image-layout .content-block.text-flow-normal p {
+    /* width: 100%; ya no es tan necesario si align-items: stretch está en el padre */
+    text-align: justify;    /* Mantenemos la justificación */
+    margin-bottom: 1em;     /* Espaciado normal entre párrafos */
+    /* Aquí no necesitamos cambiar el display de los <p> */
+}
+	
+	

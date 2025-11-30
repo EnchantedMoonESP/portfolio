@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto: Luna - Paula</title>
+    <link rel="icon" href="img/iso.avif" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-shape"></div>
+        <p>Cargando el universo de Paula...</p>
+    </div>
+
+    <header>
+        <div class="container">
+            <div id="logo">
+                <a href="index.html">PAULA</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html#hero">Inicio</a></li>
+                    <li><a href="index.html#about">Sobre Mí</a></li>
+                    <li><a href="index.html#process">Proceso</a></li>
+                    <li><a href="index.html#portfolio">Portfolio</a></li>
+                    <li><a href="index.html#skills">Habilidades</a></li>
+                    <li><a href="index.html#testimonials">Testimonios</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+        </div>
+        <div class="scroll-indicator-container">
+            <div id="scrollIndicator"></div>
+        </div>
+    </header>
+
+    <!-- Project Hero Section -->
+    <section id="project-hero" class="section-padding" style="padding-top: 150px; background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 70%, var(--accent-purple) 100%); color: var(--light-text); text-align: center;">
+        <div class="container">
+            <h1 style="font-family: var(--font-secondary); font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 0.8rem; animation: fadeInDown 1s ease-out;">Luna</h1>
+            <p class="subtitle" style="font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 300; margin-bottom: 2rem; color: var(--light-purple); animation: fadeInUp 1s ease-out 0.3s;">Maquetación de fanzine</p>
+            <a href="index.html#portfolio" class="cta-button" style="animation: zoomIn 1s ease-out 0.6s;">Volver al Portfolio</a>
+        </div>
+    </section>
+
+    <main>
+        <!-- Project Description Section -->
+        <section id="project-description" class="container section-padding">
+            <h2>Descripción del proyecto</h2>
+			
+			<!-- Pega este bloque donde quieras que aparezca el flipbook en tu HTML -->
+<div class="book-section">
+	
+<button id="show-poems-btn" class="cta-button-purple">Ver poemas</button>	
+    <div class="container"> <!-- Este .container es específico del flipbook por los selectores CSS -->
+        <!-- Página 1 (la que está más al fondo) -->
+        <div class="right">
+            <figure class="back" id="back-cover" style="background-image: url('lu/1_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/portada.avif');"></figure>
+        </div>
+        <!-- Página 2 -->
+        <div class="right">
+            <figure class="back" style="background-image: url('lu/2_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/1_right.avif');"></figure>
+        </div>
+		
+		        <div class="right">
+            <figure class="back" style="background-image: url('lu/3_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/2_right.avif');"></figure>
+        </div>
+		
+		
+				        <div class="right">
+            <figure class="back" style="background-image: url('lu/4_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/3_right.avif');"></figure>
+        </div>
+		
+				        <div class="right">
+            <figure class="back" style="background-image: url('lu/5_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/4_right.avif');"></figure>
+        </div>
+		
+		       <div class="right">
+            <figure class="back" style="background-image: url('lu/doble_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/5_right.avif');"></figure>
+        </div>
+		       <div class="right">
+            <figure class="back" style="background-image: url('lu/6_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/doble_right.avif');"></figure>
+        </div>
+		
+		       <div class="right">
+            <figure class="back" style="background-image: url('lu/7_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/6_right.avif');"></figure>
+        </div>
+		
+		       <div class="right">
+            <figure class="back" style="background-image: url('lu/8_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/7_right.avif');"></figure>
+        </div>
+		
+			       <div class="right">
+            <figure class="back" style="background-image: url('lu/9_left.avif');"></figure>
+            <figure class="front" style="background-image: url('lu/8_right.avif');"></figure>
+        </div>
+		
+        <!-- ... más páginas según necesites ... -->
+        <!-- Portada (la que está más arriba en el HTML y visualmente) -->
+        <div class="right">
+            <figure class="back" style="background-image: url('lu/contraportada.avif');"></figure>
+            <figure class="front" id="cover" style="background-image: url('lu/9_right.avif');">
+                <!-- O puedes tener contenido en la portada en vez de una imagen de fondo completa -->
+                <!-- <h1>Título del Libro</h1> -->
+                <!-- <p>Descripción.</p> -->
+            </figure>
+        </div>
+    </div>
+	
+<button id="show-art-btn" class="cta-button-purple">Ver arte</button>
+	
+	<!-- AÑADE ESTOS BOTONES AQUÍ -->
+<button id="flipbook-zoom-in-btn" class="flipbook-action-btn" aria-label="Ampliar libro">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+        <path d="M5 5h5V3H3v7h2V5zm14-2h-5v2h5v5h2V3h-2zm-5 16H5v-5H3v7h7v-2zm5 0v-5h2v7h-7v-2h5z"/>
+    </svg>
+</button>
+<button id="flipbook-zoom-out-btn" class="flipbook-action-btn flipbook-close-btn" aria-label="Cerrar ampliación">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+        <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+    </svg>
+</button>
+			
+			<!-- FIN DE LOS BOTONES A AÑADIR -->
+
+	
+</div>
+			        <!-- Mockups Section 2 -->
+        <section id="project-mockups-2" class="section-padding initially-hidden" style="background-color: var(--bg-light);"> <!-- Different background for variety -->
+            <div class="container">
+                <h2>La poesía y la Luna</h2>
+                <div class="project-mockups-carousel-wrapper">
+                    <div class="scene" id="scene2"> <!- UNIQUE ID -->
+                        <div class="carousel" id="carousel2"> <!- UNIQUE ID -->
+                            <!-- Carousel items will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" id="prev-button2">Anterior</button> <!- UNIQUE ID -->
+                        <button class="nav-button" id="toggle-autoplay-button2">Pausar</button> <!- UNIQUE ID -->
+                        <button class="nav-button" id="next-button2">Siguiente</button> <!- UNIQUE ID -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mockups Section 3 -->
+        <section id="project-mockups-3" class="section-padding initially-hidden" style="background-color: var(--bg-medium);">
+            <div class="container">
+                <h2>El arte y la Luna</h2>
+                <div class="project-mockups-carousel-wrapper">
+                    <div class="scene" id="scene3"> <!- UNIQUE ID -->
+                        <div class="carousel" id="carousel3"> <!- UNIQUE ID -->
+                            <!-- Carousel items will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" id="prev-button3">Anterior</button> <!- UNIQUE ID -->
+                        <button class="nav-button" id="toggle-autoplay-button3">Pausar</button> <!- UNIQUE ID -->
+                        <button class="nav-button" id="next-button3">Siguiente</button> <!- UNIQUE ID -->
+                    </div>
+                </div>
+            </div>
+        </section>
+            <div class="project-content" style="max-width: 800px; margin: 0 auto; text-align: left; line-height: 1.8;">
+                <p>“Luna” es un fanzine que reúne una recopilación de referencias culturales, literarias y musicales relacionadas con la luna. El objetivo principal del proyecto fue investigar y representar cómo este símbolo ha sido interpretado a lo largo del tiempo en distintos contextos.</p>
+				
+                <p>El contenido se compone de fragmentos de poemas, letras de canciones, títulos de obras y elementos gráficos seleccionados y organizados en torno a un eje temático común. La edición y maquetación fueron pensadas para generar una lectura libre y no lineal, donde la acumulación y superposición de referencias permita una experiencia más intuitiva y sensorial.</p>
+				
+                <p>Este trabajo fue desarrollado como una pieza editorial experimental, combinando investigación, curaduría de contenidos y diseño gráfico. El resultado es un objeto visual que explora la relación entre texto, imagen y concepto dentro de un formato accesible y autoeditado.</p>
+            </div>
+        </section>
+
+        <!-- Mockups Section -->
+        <section id="project-mockups" class="section-padding initially-hidden" style="background-color: var(--bg-medium);">
+            <div class="container">
+                <h2>Mockups</h2>
+                <!-- Start of New Carousel HTML -->
+                <div class="project-mockups-carousel-wrapper">
+                    <div class="scene" id="scene">
+                        <div class="carousel" id="carousel">
+                            <!-- Carousel items will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" id="prev-button">Anterior</button>
+                        <button class="nav-button" id="toggle-autoplay-button">Pausar</button>
+                        <button class="nav-button" id="next-button">Siguiente</button>
+                    </div>
+                </div>
+                <!-- End of New Carousel HTML -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© <span id="currentYear"></span> Paula. Diseñadora Digital y Multimedia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="#" id="scrollToTopBtn" title="Volver Arriba" aria-label="Volver arriba">↑</a>
+
+    <script src="script.js"></script>
+</body>
+</html>
